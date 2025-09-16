@@ -1,0 +1,69 @@
+CREATE DATABASE TASK16_09_2025
+USE TASK16_09_2025
+CREATE TABLE Products
+(
+Id INT PRIMARY KEY IDENTITY ,
+[Name] NVARCHAR(25) UNIQUE NOT NULL,
+Price DECIMAL(8,2) CHECK (Price>0) NOT NULL,
+Cost DECIMAL (8,2) CHECK (Cost>=0) NOT NULL,
+CategoryID INT FOREIGN KEY REFERENCES Categories(Id) NOT NULL
+)
+CREATE TABLE Categories
+(
+Id INT PRIMARY KEY IDENTITY ,
+[Name] NVARCHAR(25) UNIQUE NOT NULL
+)
+CREATE TABLE Colors 
+(
+Id INT PRIMARY KEY IDENTITY ,
+[Name] NVARCHAR(15) UNIQUE NOT NULL
+)
+CREATE TABLE ProductColors
+(
+Id INT PRIMARY KEY IDENTITY ,
+ProductID INT FOREIGN KEY REFERENCES Products(Id) NOT NULL,
+ColorID INT FOREIGN KEY REFERENCES Colors(Id) NOT NULL
+)
+INSERT INTO Categories VALUES 
+('Alfa'),('Beta'),('Gamma')
+
+INSERT INTO Products VALUES 
+('Bike',123.44,100,1),
+('Moto',3455.55,3000,2),
+('Car',34444,30000,3)
+
+INSERT INTO Colors VALUES
+('Black'),('White'),('Blue')
+
+INSERT INTO ProductColors VALUES
+(1,1),(2,2),(3,3)
+
+SELECT p.Name  AS 'Product Name', c.Name  AS 'Category Name',  cls.Name AS 'Color Name' FROM Products AS p
+JOIN Categories AS c
+ON c.Id = p.CategoryID
+JOIN ProductColors AS pc
+ON pc.ProductID = p.Id
+JOIN Colors AS cls
+ON cls.Id = pc.ColorID
+
+--SECOND TASK
+CREATE TABLE Users
+(
+Id INT PRIMARY KEY IDENTITY ,
+Username NVARCHAR(25) UNIQUE NOT NULL,
+[Password] NVARCHAR(25) NOT NULL,
+RoleID INT FOREIGN KEY REFERENCES Roles(Id) NOT NULL
+)
+
+CREATE TABLE Roles
+(
+Id INT PRIMARY KEY IDENTITY ,
+[Name] NVARCHAR(25) UNIQUE NOT NULL
+)
+INSERT INTO Users VALUES
+('User1','as@df',1)
+INSERT INTO Roles VALUES
+('Chef')
+Select u.Username AS 'User',r.Name AS 'Role' FROM Users AS u
+JOIN Roles AS r
+ON u.RoleID=r.Id
